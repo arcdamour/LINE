@@ -1,0 +1,16 @@
+{
+  "name": "sales-manager",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "test": "node tools/test.mjs",
+    "data": "node tools/data.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

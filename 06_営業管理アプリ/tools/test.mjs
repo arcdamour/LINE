@@ -1,0 +1,23 @@
+// 保存・共有の自動確認: npm test
+import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { gunzipSync } from 'node:zlib'; import { start } from './dev.mjs';
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sales-')); let s = await start({ port: 0, dir });
+const call = async (p, { body, headers } = {}) => { const r = await fetch(s.url + '/api/' + p, { method: body ? 'POST' : 'GET', headers: { ...(body && { 'content-type': 'application/json' }), ...headers }, body: body && JSON.stringify(body) }); return { st: r.status, d: /json/.test(r.headers.get('content-type')) ? await r.json() : Buffer.from(await r.arrayBuffer()) } };
+const ok = n => console.log('OK', n);
+const a = '田中', b = '佐藤';
+assert.equal((await call('change', { body: { ids: ['x'] }, headers: { origin: 'https://evil.example' } })).st, 403); ok('別サイトからの変更を拒否');
+const L = JSON.parse(gunzipSync((await call('leads')).d)); assert.equal(L.length, 12573); const id = L.map(r => r[0]), X = L.find(r => r[1] === 3)[0]; ok('営業先 ' + L.length + '件');
+const ch = (ck, ids, set, base = {}, more = {}) => call('change', { body: { who: ck, ids, set, base, ...more } });
+let r = await ch(a, [id[0]], { status: '送信済み' }); assert.equal(r.d.items[id[0]].sb, '田中'); assert.ok(r.d.items[id[0]].sa);
+r = await call('state'); assert.equal(r.d.items[id[0]].s, '送信済み'); ok('田中さんの変更が佐藤さんに見える');
+r = await ch(b, [id[0]], { status: '送信済み' }); assert.deepEqual(r.d.conflicts, [id[0]]); ok('二重送信を検知');
+let rev = r.d.items[id[0]].r; r = await ch(b, [id[0]], { status: '返信あり' }, { [id[0]]: rev }); let it = r.d.items[id[0]]; assert.ok(it.ra && it.sb === '田中');
+r = await ch(b, [id[0]], undefined, { [id[0]]: it.r }, { undo: true }); it = r.d.items[id[0]]; assert.equal(it.s, '送信済み'); assert.ok(!it.ra && it.sa); ok('返信ありと、取り消し');
+r = await ch(a, [id[0]], { status: '受注' }, { [id[0]]: it.r }); it = r.d.items[id[0]]; assert.ok(it.wa && it.ra); r = await ch(a, [id[0]], { status: '見送り' }, { [id[0]]: it.r }); it = r.d.items[id[0]]; assert.ok(it.sa); r = await ch(a, [id[0]], { status: '未送信' }, { [id[0]]: it.r }); assert.ok(!r.d.items[id[0]].sa && !r.d.items[id[0]].wa); ok('状況ごとの記録');
+r = await ch(a, [id[1], id[2]], { hidden: true }); assert.equal(r.d.items[id[2]].h, 1); r = await ch(a, [id[3]], { deleted: true }); it = r.d.items[id[3]]; assert.equal(it.d, 1); r = await ch(b, [id[3]], { deleted: false }, { [id[3]]: it.r }); assert.ok(!r.d.items[id[3]].d); ok('非表示・削除・復元');
+r = await ch(a, [X], { status: '送信済み' }); assert.deepEqual(r.d.blocked, [X]); ok('営業お断りの店は送信済みにできない');
+for (const bad of [{ status: '変' }, { next: 'abc' }, { method: 'x' }]) assert.equal((await ch(a, [id[4]], bad)).st, 400); assert.equal((await ch(a, ['nope'], { hidden: true })).st, 400); assert.equal((await ch(a, id.slice(0, 501), { hidden: true })).st, 400); ok('不正な入力を拒否');
+const many = await Promise.all(id.slice(100, 108).map((i, k) => ch(k % 2 ? a : b, [i], { memo: 'メモ' + k }))); assert.ok(many.every(x => x.st === 200), many.map(x => x.st).join()); r = await call('state'); assert.equal(id.slice(100, 108).filter(i => r.d.items[i]?.m).length, 8); ok('8件を同時に保存しても消えない');
+const mid = r.d.rev; await ch(a, [id[200]], { hidden: true }); r = await call('state?since=' + mid); assert.deepEqual(Object.keys(r.d.items), [id[200]]); ok('変更分だけを受け取る');
+await s.stop(); s = await start({ port: 0, dir }); assert.equal((await call('state')).d.items[id[200]].h, 1); ok('再起動後も残る');
+r = await ch('', [id[300]], { status: '送信済み' }); assert.equal(r.d.items[id[300]].sb, '未入力'); ok('担当者名なしでも保存できる');
+await s.stop(); fs.rmSync(dir, { recursive: true, force: true }); console.log('すべて合格'); process.exit(0);

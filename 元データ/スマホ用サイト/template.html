@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ひよこの営業ノート</title>
+<meta name="claude:search" content="スマートフォンで見る営業用のノート。営業先の一覧を地域・業種・優先度で探し、電話やサイトを開き、気になる店に星を付けられます。業種別の提案書、運営ガイド、契約の書式も読めます。ピンクと黄色の丸い文字とひよこの絵のデザイン。営業リスト、顧客管理、資料集。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a2f35;--sub:#75616a;--coral:#f0594a;--deep:#c9362a;--pink:#ffd9d0;--tint:#fff0ec;--yel:#ffd84f;--teal:#17776a;--mint:#d8f1ea;--line:#f4d3ca}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tint);color:var(--ink);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip;word-break:auto-phrase;line-break:strict;padding-bottom:88px}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3,h4{font-weight:900;line-height:1.4}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+a{color:var(--deep)}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}[hidden]{display:none!important}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:760px;margin:auto}.pad{padding:20px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:24px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none;text-align:center}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px var(--pink)}.btn.teal{background:var(--teal)}
+.tabs{position:fixed;inset:auto 0 0;z-index:5;background:#fff;box-shadow:0 -2px 14px #c9362a22;border-radius:22px 22px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px;margin:auto;padding:6px 6px 10px}
+.tabs button{display:grid;justify-items:center;gap:1px;font-size:13px;font-weight:700;color:var(--sub);min-height:56px;padding:5px 0;border-radius:18px;line-height:1.4}.tabs .ic{font-size:25px}
+.tabs [aria-current]{background:var(--pink);color:var(--deep)}
+/* ホーム */
+.hero{background:#ffc6ba;position:relative;overflow:hidden;text-align:center;padding-top:24px}.hero h1{font-size:clamp(30px,9vw,46px);line-height:1.15}.hero p{font-weight:700;margin-top:6px}.hero svg{display:block;width:100%;margin-top:-6px}
+.counts{background:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 8px 14px}.counts button{padding:8px 2px;border-radius:18px;line-height:1.35}.counts b{display:block;font-size:30px;font-weight:900}.counts button:first-child b{color:var(--deep)}.counts span{font-size:14px;font-weight:700}
+h2.t{font-size:24px;margin-bottom:4px}.lead{color:var(--sub);font-size:15px}
+.head{background:#ffc6ba;padding:20px 16px 16px}.head h1{font-size:30px}.head p{font-size:15px}
+/* 営業先 */
+.find{background:#ffc6ba;padding:10px 16px 12px;border-radius:0 0 22px 22px}
+.find input,.find select{width:100%;min-height:46px;border:0;border-radius:23px;background:#fff;padding:4px 16px;font-size:16px}.find select{appearance:none;padding-right:34px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9362a' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center/16px;font-weight:700}
+.find .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px}.scroll button,.chips button{flex:none;min-height:44px;padding:4px 16px;border-radius:22px;background:#fff;font-size:15px;font-weight:700}.scroll [aria-pressed=true]{background:var(--ink);color:#fff}
+.lead2{padding:14px 18px 2px;font-weight:700;font-size:15px}
+.shops{display:grid;gap:10px;padding:8px 16px}
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 48px;background:#fff;border-radius:22px;align-items:start}
+.shop .o{text-align:left;padding:14px 0 14px 16px;line-height:1.55}.shop .o b{display:block;font-size:18px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}.shop small{display:block;font-size:14px;color:var(--sub)}
+.pr{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:14px;padding:0 9px;font-weight:900;font-size:15px;margin-right:6px}.prA{background:var(--deep);color:#fff}.prB{background:var(--yel)}.prC{background:#eee3e3}.prX{background:var(--ink);color:#fff}
+.tagz{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.tagz i{font-style:normal;font-size:13px;font-weight:700;background:var(--mint);color:#0e5b50;border-radius:11px;padding:1px 10px}
+.fav{width:48px;height:52px;display:grid;place-items:center;font-size:25px;color:#b7989f}.fav[aria-pressed=true]{color:#8d6400}.fav[aria-pressed=true] .ic{fill:var(--yel)}
+.more{display:block;margin:12px auto}.empty{text-align:center;padding:30px 20px;font-weight:700}.empty svg{width:130px;display:block;margin:0 auto 8px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:760px;max-height:92dvh;border-radius:28px 28px 0 0;background:#fff;color:inherit;overflow-y:auto}dialog::backdrop{background:#3a2f3599}
+.dh{position:sticky;top:0;background:var(--pink);padding:16px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:start}.dh h2{font-size:22px;overflow-wrap:anywhere}.x{font-size:28px;line-height:1;width:48px;height:48px;border-radius:24px;background:#fff}
+.db{padding:16px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.acts .w{grid-column:1/-1}
+.rows>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:2px dotted var(--line)}.rows dt{font-weight:700;font-size:15px;color:var(--sub)}.rows dd{overflow-wrap:anywhere}.rows i,.card i{display:block;height:24px;border-bottom:2px solid var(--line)}
+.warn{background:#fff3c4;border-radius:18px;padding:12px 16px;margin:0 0 14px}.warn.x2{background:var(--ink);color:#fff}
+/* 資料 */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:18px 16px}.doc{background:#fff;border-radius:26px;padding:16px 12px 18px;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;line-height:1.45}.doc span{width:74px;height:74px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:38px;color:var(--deep)}.doc:nth-child(3n+2) span{background:var(--pink)}.doc:nth-child(3n) span{background:var(--mint);color:var(--teal)}.doc b{font-weight:900}.doc small{font-size:14px;color:var(--sub)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;position:sticky;top:0;background:#ffc6ba;z-index:3;border-radius:0 0 22px 22px}
+.sheet{padding:30px 18px;background:#fff}.sheet:nth-of-type(even){background:var(--tint)}.sheet h2{font-size:25px;margin-bottom:12px}.sheet h3{font-size:19px;margin:24px 0 8px}.sheet p+p{margin-top:10px}.sheet .lead{font-size:16px;color:inherit;margin-bottom:14px}.sheet>ul:not([class]) li,.sheet>ul[class=""] li{position:relative;padding:5px 0 5px 24px}.sheet>ul:not([class]) li:before,.sheet>ul[class=""] li:before{content:"";position:absolute;left:3px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.note{font-size:14px;color:var(--sub);margin-top:10px}.box{background:var(--yel);border-radius:24px;padding:18px;margin-top:22px}.box h3{margin:0 0 6px!important}.box .note{color:inherit}
+.cards{display:grid;gap:10px}.card{background:var(--tint);border-radius:20px;padding:14px 16px}.sheet:nth-of-type(even) .card{background:#fff}.card h4{font-size:17px;margin-bottom:4px}.card dt{font-size:14px;font-weight:700;color:var(--deep);margin-top:5px}.card dd{line-height:1.6}
+.script{background:var(--mint);border-radius:22px 22px 22px 4px;padding:16px;margin-bottom:12px}.src p{font-size:14px;line-height:1.6}.src a{overflow-wrap:anywhere;word-break:break-all}
+.terms{counter-reset:n}.terms li{counter-increment:n;padding:12px 0;border-bottom:2px dotted var(--line)}.terms b{display:block;color:var(--deep)}.terms b:before{content:counter(n) ". "}
+.chk label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;align-items:start;border-bottom:2px dotted var(--line)}.chk input{appearance:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--coral);border-radius:9px;background:#fff}.chk input:checked{background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round'%3E%3Cpath d='M5 13l4.500 4.500L19 7'/%3E%3C/svg%3E");border-color:var(--teal)}
+.sign{margin-top:20px;display:grid;gap:16px}.sign div{border-bottom:2px solid var(--line);padding-bottom:22px}
+/* 提案書 */
+.phero{background:#ffc6ba;padding:14px 18px 26px;text-align:center}.phero>small{font-size:13px}.back{display:block;min-height:44px;font-weight:700;padding:0 4px}.back:before{content:"← "}.phero .tag{display:inline-block;background:#fff;color:var(--deep);border-radius:16px;font-weight:700;font-size:15px;padding:3px 16px;margin:8px 0 12px}.phero h2{font-size:clamp(27px,8.4vw,46px);line-height:1.25;margin-bottom:10px}
+.phone{width:min(100%,300px);margin:22px auto 8px;background:var(--ink);border-radius:38px;padding:9px;text-align:left;font-size:15px;line-height:1.6}.phone>b{display:block;background:#fff;border-radius:30px 30px 0 0;text-align:center;padding:12px}.talk{background:#e0f1f5;padding:12px}.talk small{display:block;text-align:center;font-size:13px;margin-bottom:8px}
+.bub{background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;margin-bottom:8px}.go{display:block;background:var(--deep);color:#fff;border-radius:12px;text-align:center;font-weight:700;padding:5px;margin-top:8px}.steps .bub{background:var(--mint);margin-top:8px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#fff;border-radius:0 0 30px 30px;overflow:hidden;padding-top:3px}.menu div{background:var(--pink);text-align:center;font-weight:700;font-size:13px;padding:9px 0}.menu .ic{display:block;font-size:24px;margin:0 auto 2px;color:var(--deep)}.menu .m{background:var(--deep);color:#fff}.menu .m .ic{color:#fff}
+.wor{display:grid;gap:9px;margin-bottom:16px}.wor li{background:#fff0ec;border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700}mark{background:linear-gradient(transparent 60%,var(--yel) 60%);color:inherit;font-weight:700}
+.lane{display:flex;flex-wrap:wrap;gap:6px 22px}.lane li{position:relative;background:#eee6e6;border-radius:16px;padding:6px 14px;font-weight:700;font-size:15px}.lane li:not(:last-child):after{content:"→";position:absolute;right:-19px;color:var(--ink)}.lane .gap{background:none;box-shadow:inset 0 0 0 2px #c9b5b9}.lane.on li{background:var(--mint)}.lane.on li:last-child{background:var(--teal);color:#fff}
+.steps{margin-top:16px;display:grid;gap:22px}.steps>li>b{display:inline-block;background:var(--deep);color:#fff;border-radius:16px;padding:2px 16px}.steps h3{margin:8px 0 3px}
+.icons{display:grid;gap:16px;margin-top:8px}.icons li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px}.icons li>.ic{font-size:54px;padding:12px;border-radius:50%;background:var(--yel);color:var(--deep);stroke-width:2.2}.icons h3{margin:0 0 2px;font-size:18px}
+.plan{position:relative;background:#fff;border-radius:26px;padding:20px 18px;margin-top:16px;box-shadow:inset 0 0 0 2px var(--line)}.plan h3{margin:0}.plan.best{box-shadow:inset 0 0 0 4px var(--coral)}.plan em{font-style:normal;font-weight:900;background:var(--yel);border-radius:16px;padding:2px 14px;font-size:15px}.plan .pr{display:block;height:auto;padding:0;font-size:40px;line-height:1.2;color:var(--deep);margin:6px 0 0}.plan .pr small{font-size:17px}.plan .note{margin:0 0 8px}.ok li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:3px 0}.ok .ic{color:var(--teal);font-size:20px;margin-top:5px;stroke-width:3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two dd{font-size:22px;font-weight:900}
+.weeks li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:10px 0;align-items:center}.weeks b{background:var(--pink);color:var(--deep);border-radius:20px;text-align:center;padding:5px 0;font-size:15px}.weeks li:last-child b{background:var(--teal);color:#fff}.weeks h3{margin:0}
+.qa dt{font-weight:900;font-size:17px;margin-top:18px;color:var(--deep)}.law{font-size:13px;color:var(--sub);padding:20px 18px}
+.about{padding:26px 18px;font-size:14px;color:var(--sub)}.about h2{font-size:17px;color:var(--ink);margin-bottom:4px}.about p+p{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:22px;padding:9px 20px;font-weight:700;font-size:15px;z-index:9;width:max-content;max-width:90vw}
+@media(prefers-reduced-motion:no-preference){.hop{animation:hop 2.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-9px) rotate(-3deg)}90%{transform:scaleY(.95)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="cb"><path d="M50 6c27 0 42 20 42 46S76 96 50 96 8 78 8 52 23 6 50 6z"/></clipPath>
+<symbol id="chick" viewBox="0 0 100 112"><path d="M38 94v12M62 94v12M31 107h13M55 107h13" stroke="#e07a2c" stroke-width="5" stroke-linecap="round"/><path d="M45 8c-4-6 1-9 5-5 2-5 9-3 6 4" fill="#ffd84f"/><g clip-path="url(#cb)"><path d="M0 0h100v112H0z" fill="#ffd84f"/><path d="M92 20c4 40-20 66-60 72l20 20h60V10z" fill="#f7bd35"/><ellipse cx="36" cy="26" rx="16" ry="9" fill="#ffe98f" transform="rotate(-28 36 26)"/><path d="M31 68C22 64 12 62 4 63M69 68c9-4 19-6 27-5" stroke="#f0594a" stroke-width="5" fill="none"/><path d="M33 64h34q3 0 3 4l1 8c9 2 15 6 17 11-8 8-22 11-38 11s-30-3-38-11c2-5 8-9 17-11l1-8q0-4 3-4z" fill="#f0594a"/><path d="M64 64h3q3 0 3 4l1 8c9 2 15 6 17 11-6 6-15 9-26 10 6-10 6-22 2-33z" fill="#d23f31"/></g><path d="M50 87c-8-5-8-12-4-12 3 0 4 3 4 3s1-3 4-3c4 0 4 7-4 12z" fill="#fff"/><circle cx="33" cy="45" r="4.500" fill="#3a2f35"/><circle cx="67" cy="45" r="4.500" fill="#3a2f35"/><circle cx="34.500" cy="43.500" r="1.500" fill="#fff"/><circle cx="68.500" cy="43.500" r="1.500" fill="#fff"/><ellipse cx="23" cy="56" rx="6.500" ry="4" fill="#ff9d8c"/><ellipse cx="77" cy="56" rx="6.500" ry="4" fill="#ff9d8c"/><path d="M42 50q8-5 16 0-3 9-8 9t-8-9z" fill="#f08a2c"/><path d="M43 51.500q7 3 14 0" stroke="#c9611a" stroke-width="1.500" fill="none"/><path d="M8 60C-2 64-1 76 7 77c5-3 6-10 5-15z" fill="#f7bd35"/></symbol></defs></svg>
+<main>
+<section id="v-home">
+<div class="hero"><h1>ひよこの営業ノート</h1><p>今日は、どのお店に会いに行く？</p>
+<svg viewBox="0 0 400 250" role="img" aria-label="お店の前に立つ、エプロンをしたひよこ"><g fill="#fff" opacity=".75"><path d="M24 70a13 13 0 0 1 13-13 19 19 0 0 1 36 4 11 11 0 0 1 0 22H35a12 12 0 0 1-11-13z"/><path d="M318 42a11 11 0 0 1 11-11 16 16 0 0 1 31 4 9 9 0 0 1 0 18h-32a11 11 0 0 1-10-11z"/></g>
+<path d="M0 196c60-46 110-40 170-18s150-34 230-4v80H0z" fill="#ffa999"/><path d="M0 214h400v40H0z" fill="#fff"/>
+<rect x="150" y="84" width="190" height="132" rx="8" fill="#fff8f5"/><path d="M312 84h20a8 8 0 0 1 8 8v124h-28z" fill="#f6ddd5"/><rect x="172" y="28" width="146" height="44" rx="22" fill="#fff"/><path d="M236 70l10 12 8-12z" fill="#fff"/><path d="M245 60c-14-9-14-21-6-21 5 0 6 5 6 5s1-5 6-5c8 0 8 12-6 21z" fill="#f0594a"/><path d="M196 50h22M272 50h22" stroke="#ffd84f" stroke-width="6" stroke-linecap="round"/>
+<g><path d="M140 82h210l10 30H130z" fill="#f0594a"/><path d="M173 82h35l-5 30h-38zM243 82h35l7 30h-41zM313 82h37l10 30h-38z" fill="#fff"/><g fill="#f0594a"><path d="M130 112h36a18 14 0 0 1-36 0zM204 112h40a20 14 0 0 1-40 0zM285 112h37a18 14 0 0 1-37 0z"/></g><g fill="#fff"><path d="M166 112h38a19 14 0 0 1-38 0zM244 112h41a20 14 0 0 1-41 0zM322 112h38a19 14 0 0 1-38 0z"/></g></g>
+<rect x="168" y="138" width="74" height="50" rx="10" fill="#bfe6ef"/><path d="M180 180l30-42h16l-30 42z" fill="#e6f7fb"/><path d="M162 188h86v8h-86z" fill="#17776a"/><g><circle cx="178" cy="184" r="8" fill="#17776a"/><circle cx="196" cy="182" r="9" fill="#23907f"/><circle cx="214" cy="183" r="8" fill="#17776a"/><circle cx="231" cy="183" r="8" fill="#23907f"/><circle cx="187" cy="177" r="4" fill="#ffd84f"/><circle cx="206" cy="176" r="4" fill="#f0594a"/><circle cx="224" cy="176" r="4" fill="#ffd84f"/></g>
+<path d="M264 216v-58a22 22 0 0 1 44 0v58z" fill="#c9362a"/><path d="M286 136a22 22 0 0 1 22 22v58h-12v-58c0-12-4-19-10-22z" fill="#a82a20"/><rect x="274" y="154" width="22" height="20" rx="9" fill="#ffe9a3"/><circle cx="273" cy="189" r="3.500" fill="#ffd84f"/>
+<ellipse cx="86" cy="231" rx="46" ry="7" fill="#ffd9d0"/><g class="hop"><use href="#chick" x="36" y="112" width="104" height="118"/><g transform="rotate(-10 138 182)"><rect x="118" y="168" width="46" height="31" rx="5" fill="#fff" stroke="#e9b7ab" stroke-width="1.500"/><path d="M119 171l22 16 22-16" fill="none" stroke="#f0594a" stroke-width="3" stroke-linejoin="round"/></g></g>
+<ellipse cx="362" cy="233" rx="22" ry="4" fill="#ffd9d0"/><use href="#chick" x="342" y="190" width="38" height="43"/></svg></div>
+<div class="counts"><button type="button" data-pri="A"><b>{{A}}</b><span>A 先に連絡</span></button><button type="button" data-pri="B"><b>{{B}}</b><span>B 次に確認</span></button><button type="button" data-pri="C"><b>{{C}}</b><span>C 今は待つ</span></button></div>
+<div class="pad"><h2 class="t">まず見てほしい10件</h2><p class="lead">優先度Aから選んだ100件を、10件ずつ表示します。</p></div>
+<div class="shops" id="ten"></div><button type="button" class="btn more" id="next10">次の10件を見る</button>
+<div class="about"><h2>連絡の前に</h2><p>営業中か、営業お断りの記載がないかを必ず確かめてください。公式LINEの有無は、店のトップページだけを見た結果です。優先度の点数は仮説です。</p><p>登録は{{N}}件（2026年12月14日作成）。このうち{{X}}件は、サイトに営業お断りの記載があるため「連絡しない」と表示します。個人店の電話番号を含むため、このページは共有しないでください。</p>
+<h2 style="margin-top:20px">データの出典</h2><p>© OpenStreetMap contributors（<a href="https://www.openstreetmap.org/copyright">ODbL 1.0</a>）、各店の公式サイト、国土数値情報（行政区域）。</p><p>美容所の一覧：{{GOV}}</p></div></section>
+
+<section id="v-leads" hidden><div class="head" style="padding-bottom:4px"><h1>営業先をさがす</h1></div>
+<div class="find"><input id="q" type="search" placeholder="店名・地名・電話番号" aria-label="店名・地名・電話番号でさがす" autocomplete="off"><div class="two"><select id="pref" aria-label="都道府県"><option value="">全国</option></select><select id="ind" aria-label="業種"><option value="">すべての業種</option></select></div>
+<div class="scroll" id="pri" role="group" aria-label="優先度"></div><div class="scroll" id="opt" role="group" aria-label="条件"></div></div>
+<p class="lead2" id="count" role="status">読み込んでいます</p><div class="shops" id="list"></div><button type="button" class="btn more" id="more" hidden>もっと見る</button></section>
+
+<section id="v-docs" hidden><div id="doclist"><div class="head"><h1>業種別の提案書</h1><p>お客様にお見せする内容です。画面を渡すときは、営業先の一覧が見えないようご注意ください。</p></div><div class="docs">{{DOCS}}</div></div>{{PROPS}}</section>
+<section id="v-guide" hidden><div class="head" style="padding-bottom:4px"><h1>運営ガイド</h1><p>自分用です。お客様には見せません。</p></div>{{GUIDE}}</section>
+<section id="v-forms" hidden><div class="head" style="padding-bottom:4px"><h1>契約と納品の書式</h1><p>内容の確認用です。記入と署名は、パソコンのPDFを使います。チェックは、画面を閉じると消えます。</p></div>{{FORMS}}</section>
+</main>
+<nav class="tabs" aria-label="メニュー"><button type="button" data-go="home">{{i:house}}ホーム</button><button type="button" data-go="leads">{{i:pin}}営業先</button><button type="button" data-go="docs">{{i:book}}提案書</button><button type="button" data-go="guide">{{i:star}}ガイド</button><button type="button" data-go="forms">{{i:ok}}書式</button></nav>
+<dialog id="dlg" aria-labelledby="dn"></dialog><div id="toast" role="status" hidden></div>
+<template id="star">{{i:star}}</template>
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),PICK={{PICK}};
+const K='id,p,sc,name,ind,pref,city,rest,tel,mail,form,url,ig,lineUrl,line,rv,why,cap,how,fresh,date,kind,src'.split(',');
+const PN=['A','B','C','連絡しない'],PC=['A','B','C','X'],STAR=$('#star').innerHTML;
+const DOC={'美容室':'01','理容室':'01','ネイル・まつげ・エステ':'02','飲食店':'03','カフェ':'03','整体・治療院':'04','歯科・クリニック':'05','教室・スクール':'06','フィットネス・ヨガ':'06','自動車教習所':'06','不動産':'07','建築・設計':'07','士業':'07'};
+const PREF='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+const IND='美容室 ネイル・まつげ・エステ 飲食店 カフェ 整体・治療院 歯科・クリニック 教室・スクール フィットネス・ヨガ 自動車教習所 不動産 建築・設計 士業 理容室 ペットサロン 写真館 花屋'.split(' ');
+for(const[s,a]of[['#pref',PREF],['#ind',IND]])$(s).insertAdjacentHTML('beforeend',a.map(x=>`<option>${x}</option>`).join(''));
+let rows=[],by=new Map(),full=false,loading=null,fail=false,hit=[],shown=0,ten=0,opener=null;const fav=new Set();let db=null;
+const st={p:'A',o:new Set()};
+const PR=[['A','Aだけ'],['B','B'],['C','C'],['','すべて']],OP=[['fav','星をつけた店'],['tel','電話あり'],['form','フォームあり'],['line','公式LINEあり'],['new','新規・移転']];
+const btns=()=>{$('#pri').innerHTML=PR.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${st.p==k}">${t}</button>`).join('');$('#opt').innerHTML=OP.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${st.o.has(k)}">${t}</button>`).join('')};btns();
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)};
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\-・]/g,'');
+const get=async f=>{let J=window.DATA?.[f];if(!J){const r=await fetch(f);if(!r.ok)throw new Error(r.status);J=await r.json()}for(const a of J){const o={};K.forEach((k,i)=>o[k]=a[i]);o.key=norm(o.name+o.pref+o.city+o.rest+o.tel);if(!by.has(o.id)){by.set(o.id,o);rows.push(o)}}};
+const card=r=>`<div class="shop"><button type="button" class="o" data-id="${esc(r.id)}"><b>${esc(r.name)}</b><small>${esc(r.ind)}　${esc(r.pref+r.city)}</small><span class="tagz"><span class="pr pr${PC[r.p]}" style="margin:0">${PN[r.p]}</span>${[r.line=='リンクあり'&&'公式LINEあり',r.fresh&&'新規・移転',r.tel&&'電話',r.form&&'フォーム'].filter(Boolean).map(t=>`<i>${t}</i>`).join('')}</span></button><button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="${esc(r.name)}に星をつける">${STAR}</button></div>`;
+const empty=(t,b='')=>`<div class="empty"><svg viewBox="0 0 100 112" aria-hidden="true"><use href="#chick"/></svg>${t}${b}</div>`;
+const drawTen=()=>{const a=PICK.slice(ten,ten+10).map(i=>by.get(i)).filter(Boolean);$('#ten').innerHTML=a.length?a.map(card).join(''):empty(fail?'読み込めませんでした。':'読み込んでいます',fail?'<br><button type="button" class="btn" data-retry style="margin-top:12px">もう一度読み込む</button>':'');$('#next10').textContent=ten+10<PICK.length?`次の10件を見る（${ten+11}〜${ten+20}件目）`:'最初の10件に戻る'};
+const more=()=>{const a=hit.slice(shown,shown+30);$('#list').insertAdjacentHTML('beforeend',a.map(card).join(''));shown+=a.length;$('#more').hidden=shown>=hit.length;$('#more').textContent=`もっと見る（残り${(hit.length-shown).toLocaleString()}件）`};
+const needAll=()=>st.p==''||st.p=='C'||st.o.has('fav');
+const draw=()=>{if(!rows.length){$('#count').textContent=fail?'':'読み込んでいます';$('#list').innerHTML=fail?empty('読み込めませんでした。','<br><button type="button" class="btn" data-retry style="margin-top:12px">もう一度読み込む</button>'):'';return}
+ if(needAll()&&!full)loadAll();const w=$('#q').value.trim().split(/\s+/).map(norm).filter(Boolean),pf=$('#pref').value,i=$('#ind').value,p=PN.indexOf(st.p),o=st.o;
+ hit=rows.filter(r=>(st.p==''||r.p==p)&&(!pf||r.pref==pf)&&(!i||r.ind==i)&&(!o.has('fav')||fav.has(r.id))&&(!o.has('tel')||r.tel)&&(!o.has('form')||r.form)&&(!o.has('line')||r.line=='リンクあり')&&(!o.has('new')||r.fresh)&&w.every(x=>r.key.includes(x)));
+ hit.sort((a,b)=>a.p-b.p||b.sc-a.sc);shown=0;$('#list').innerHTML='';const wait=needAll()&&!full;
+ $('#count').textContent=wait?(loading?`${hit.length.toLocaleString()}件。残りを読み込んでいます`:`${hit.length.toLocaleString()}件。残りは読み込めませんでした`):`${hit.length.toLocaleString()}件、点数の高い順`;
+ if(!hit.length&&!wait)$('#list').innerHTML=empty(o.has('fav')&&!fav.size?'星をつけた店は、まだありません。<br>気になる店の星を押すと、ここに集まります。':'合う店が見つかりませんでした。<br>優先度や条件を変えてみてください。','<br><button type="button" class="btn ghost" data-reset style="margin-top:12px">条件を戻す</button>');more()};
+const loadAll=()=>loading??=get('c.json').then(()=>{full=true;loading=null;draw()},()=>{loading=null;$('#count').textContent='残りの店を読み込めませんでした。条件をもう一度押してください'});
+const boot=()=>{fail=false;drawTen();get('ab.json').catch(()=>{fail=true}).then(()=>{drawTen();draw()})};
+const web=u=>/^https?:\/\//.test(u)?esc(u):'';
+const open=id=>{const r=by.get(id);if(!r)return;const d=$('#dlg'),ad=r.pref+r.city+r.rest,no=r.p==3,A=(u,t,c='ghost')=>web(u)?`<a class="btn ${c}" href="${web(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'',ig=r.ig[0]=='@'?'https://www.instagram.com/'+r.ig.slice(1):r.ig,src=/^(node|way|relation)\//.test(r.src)?'https://www.openstreetmap.org/'+r.src:r.src;
+ d.innerHTML=`<div class="dh"><div><h2 id="dn">${esc(r.name)}</h2><p><span class="pr pr${PC[r.p]}">${PN[r.p]}</span>${r.sc}点　${esc(r.ind)}</p></div><button type="button" class="x" data-x aria-label="閉じる">×</button></div><div class="db">
+${no?`<p class="warn x2">連絡しない先です。${esc(r.cap)}</p>`:r.cap?`<p class="warn"><b>先に確認すること</b><br>${esc(r.cap)}</p>`:''}
+<div class="acts">${r.tel&&!no?`<a class="btn w" href="tel:${esc(r.tel)}">{{i:tel}}${esc(r.tel)}</a><button type="button" class="btn ghost w" data-ct="${esc(r.tel)}">電話番号をコピー</button>`:''}${no?'':A(r.form,'問い合わせフォーム','teal w')}${A(r.url,r.kind=='自社サイト'?'サイトを見る':'掲載ページ')}${A(ig,'Instagram')}${A(r.lineUrl,'公式LINE')}${A('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.name+' '+ad),'地図でさがす')}${r.url?'':A('https://www.google.com/search?q='+encodeURIComponent(r.name+' '+r.pref+r.city),'ネットでさがす')}<button type="button" class="btn ghost" data-doc="${DOC[r.ind]||'00'}">合う提案書</button></div>
+<dl class="rows">${[['住所',ad+(r.rest?'':'（番地は未登録）')],['メール',r.mail],['公式LINE',r.line],['予約サイト',r.rv],['選んだ理由',r.why],['最初の連絡',no?'':r.how],['自治体の確認日',r.date.replace(/-/g,'/')],['ID',r.id]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}${web(src)?`<div><dt>出典</dt><dd><a href="${web(src)}" target="_blank" rel="noopener noreferrer">元のデータを見る</a></dd></div>`:''}</dl></div>`;
+ opener=document.activeElement;d.showModal();d.scrollTop=0};
+$('#dlg').addEventListener('close',()=>opener?.isConnected&&opener.focus());
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('コピーしました'),()=>toast('コピーできませんでした。長押しで選んでください'));
+const paintFav=()=>{for(const b of document.querySelectorAll('[data-fav]'))b.setAttribute('aria-pressed',fav.has(b.dataset.fav))};
+const busy=new Set();const star=async id=>{if(!db)return toast('星は今、保存できません。少し待ってから押してください');if(busy.has(id))return;busy.add(id);const on=!fav.has(id);on?fav.add(id):fav.delete(id);paintFav();try{const r=db.doc('stars/'+id);on?await r.set({at:Date.now()}):await r.delete();toast(on?'星をつけました':'星をはずしました')}catch{on?fav.delete(id):fav.add(id);paintFav();toast('保存できませんでした')}busy.delete(id)};
+const start=n=>{db=n;if(!n)return;n.collection('stars').onSnapshot(s=>{const a=new Set(s.docs.map(d=>d.id));for(const i of busy)fav.has(i)?a.add(i):a.delete(i);fav.clear();a.forEach(i=>fav.add(i));paintFav();if(st.o.has('fav')&&!$('#v-leads').hidden)draw()},()=>{db=null})};
+if(window.DATA){try{const L='hiyoko-stars',a=new Set(JSON.parse(localStorage.getItem(L)||'[]'));a.forEach(i=>fav.add(i));const sv=()=>localStorage.setItem(L,JSON.stringify([...a]));db={doc:p=>{const i=p.slice(6);return{set:async()=>{a.add(i);sv()},delete:async()=>{a.delete(i);sv()}}}}}catch{}}else window.claude?.use?.('db').then(start,()=>{});
+const V=['home','leads','docs','guide','forms'];const show=()=>{let h=location.hash.slice(1),doc=/^doc-(0[0-7])$/.exec(h);const v=doc?'docs':V.includes(h)?h:'home';for(const x of V)$('#v-'+x).hidden=x!=v;for(const a of document.querySelectorAll('.prop'))a.hidden=!doc||a.id!='p'+doc[1];$('#doclist').hidden=!!doc;for(const b of document.querySelectorAll('.tabs button'))b.dataset.go==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if($('#dlg').open)$('#dlg').close();scrollTo(0,0)};
+const go=h=>{if(location.hash=='#'+h)show();else location.hash=h};
+addEventListener('hashchange',show);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id=='dlg')return $('#dlg').close();if(!b)return;const d=b.dataset;
+ if(d.go)go(d.go);else if(d.pri){st.p=d.pri;st.o.clear();btns();draw();go('leads')}else if(d.id)open(d.id);else if(d.fav)star(d.fav);else if('x'in d)$('#dlg').close();else if(d.ct)copy(d.ct);else if(d.copy)copy($('#'+d.copy).innerText);else if(d.doc)go('doc-'+d.doc);else if(d.to)$('#'+d.to).scrollIntoView({block:'start'});else if('retry'in d)boot();else if('reset'in d){st.p='A';st.o.clear();$('#q').value='';$('#pref').value='';$('#ind').value='';btns();draw()}
+ else if(b.parentNode.id=='pri'){st.p=d.k;btns();draw()}else if(b.parentNode.id=='opt'){const on=!st.o.has(d.k);on?st.o.add(d.k):st.o.delete(d.k);if(d.k=='fav'&&on)st.p='';btns();draw()}
+ else if(b.id=='more')more();else if(b.id=='next10'){ten=ten+10<PICK.length?ten+10:0;drawTen();$('#ten').previousElementSibling.scrollIntoView({block:'start'})}});
+let qt;$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(draw,180)});$('#pref').addEventListener('change',draw);$('#ind').addEventListener('change',draw);
+show();boot();
+}
+</script>
+</body>
+</html>
