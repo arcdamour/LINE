@@ -1,7 +1,7 @@
-# リポジトリの最上位に置くこと。公開されるのは public の中だけ（PDFやExcelは公開されない）
+# 公開されるのは画面のファイルだけ（tools/build.mjs が dist に集める。PDFやExcelは公開されない）
 [build]
-  publish = "public"
-  command = "echo no build needed"
+  publish = "dist"
+  command = "node tools/build.mjs"
 
 [build.environment]
   NODE_VERSION = "22"

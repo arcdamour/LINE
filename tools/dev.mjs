@@ -16,7 +16,7 @@ export const start = async ({ port = 8888, dir = path.join(root, '.dev-data') } 
       const res = await handle(new Request(u, { method: q.method, headers: q.headers, body: c.length ? Buffer.concat(c) : undefined }), { store });
       r.writeHead(res.status, Object.fromEntries(res.headers)); return r.end(Buffer.from(await res.arrayBuffer()));
     }
-    const f = path.join(root, 'public', u.pathname === '/' ? 'index.html' : path.basename(u.pathname));
+    const f = path.join(root, u.pathname === '/' ? 'index.html' : path.basename(u.pathname));
     if (!fs.existsSync(f)) { r.writeHead(404); return r.end() }
     r.writeHead(200, { 'content-type': (type[path.extname(f)] || 'application/octet-stream') + '; charset=utf-8' }); r.end(fs.readFileSync(f));
   });
