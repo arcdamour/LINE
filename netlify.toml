@@ -1,6 +1,7 @@
+# リポジトリの最上位に置くこと。公開されるのは public の中だけ（PDFやExcelは公開されない）
 [build]
   publish = "public"
-  command = ""
+  command = "echo no build needed"
 
 [build.environment]
   NODE_VERSION = "22"
